@@ -1,0 +1,48 @@
+# ==========================================
+# Variables de entorno y secretos
+# ==========================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.staging
+
+# ==========================================
+# UI – Next.js / Node
+# ==========================================
+ui/node_modules/
+ui/.next/
+ui/out/
+ui/.turbo/
+
+# Build standalone output (generado por next build con output: 'standalone')
+ui/.next/standalone/
+ui/.next/static/
+
+# Cache de pnpm
+ui/.pnpm-store/
+
+# ==========================================
+# Backend (cuando lo agregues)
+# ==========================================
+backend/node_modules/
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/target/        # Rust/Java
+
+# ==========================================
+# Editores e IDEs
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Docker
+# ==========================================
+*.tar

@@ -1,0 +1,22 @@
+services:
+  container-track:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    image: container-track:latest
+    container_name: container-track
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # HTTP
+      - "443:8080"    # HTTPS (requiere reverse proxy con TLS delante)
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      # Copiá tu token de Flespi aquí o usá un archivo .env
+      - FLESPI_TOKEN=${FLESPI_TOKEN:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/devices"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
